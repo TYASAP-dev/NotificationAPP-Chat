@@ -1,0 +1,4 @@
+Auto-Setup.ps1
+Auto-Setup.txt
+notification_api/.env
+notification_api/service-account.json
