@@ -1,13 +1,15 @@
 """
-Notification API + Web Admin — Materi 8 & 9
+Notification API + Web Admin — Materi 8, 9 & 10
 =============================================
 Satu aplikasi Flask yang melayani DUA client:
   • Web Admin (browser)  → halaman  /, /users, /devices, /history
                            data via /api/...    (header X-API-Key)
   • Aplikasi Flutter     → data via /api/me/... (header Authorization: Bearer <Firebase ID Token>)
+                           termasuk chat: /api/me/chats/... ([Materi 10])
 
 Persiapan:
-  1. Jalankan MySQL (Laragon) lalu import schema.sql (dan seed.sql jika mau data contoh)
+  1. Jalankan MySQL (Laragon) lalu import schema.sql (dan seed.sql jika mau data contoh),
+     lalu schema_chat.sql untuk fitur chat (Materi 10)
   2. Salin .env.example menjadi .env, isi ADMIN_API_KEY
   3. pip install -r requirements.txt
 Jalankan:
@@ -26,7 +28,7 @@ from werkzeug.exceptions import HTTPException
 from config import Config
 from db import close_db
 from responses import error, ok
-from routes import admin_api, mobile_api, web
+from routes import admin_api, chat_api, mobile_api, web
 
 
 class JSONProvider(DefaultJSONProvider):
@@ -46,7 +48,22 @@ app.json = JSONProvider(app)
 app.json.ensure_ascii = False
 app.teardown_appcontext(close_db)
 
+@app.after_request
+def tambah_header_cors(response):
+    # Flutter web jalan di origin lain (localhost:xxxxx), browser
+    # memblokir respons API tanpa header CORS ini.
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = (
+        "Authorization, Content-Type, X-API-Key, ngrok-skip-browser-warning"
+    )
+    response.headers["Access-Control-Allow-Methods"] = (
+        "GET, POST, PUT, PATCH, DELETE, OPTIONS"
+    )
+    return response
+
+
 app.register_blueprint(mobile_api.bp)
+app.register_blueprint(chat_api.bp)  # [Materi 10] chat
 app.register_blueprint(admin_api.bp)
 app.register_blueprint(web.bp)
 
