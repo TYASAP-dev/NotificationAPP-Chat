@@ -5,6 +5,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:login_firebase/firebase_options.dart';
 import 'package:login_firebase/notification_service.dart';
 import 'package:login_firebase/screens/dashboard_screen.dart';
+import 'package:login_firebase/screens/register_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -23,6 +24,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Firebase Auth Simple',
       navigatorKey: navigatorKey,
       // [Materi 10] Tema hijau ala WhatsApp untuk SELURUH aplikasi
@@ -159,6 +161,19 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     child: const Text('Login'),
                   ),
+            const SizedBox(height: 12),
+            TextButton(
+              onPressed: _isLoading
+                  ? null
+                  : () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => const RegisterScreen(),
+                        ),
+                      );
+                    },
+              child: const Text('Belum punya akun? Daftar'),
+            ),
           ],
         ),
       ),
