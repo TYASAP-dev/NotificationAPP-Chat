@@ -426,8 +426,6 @@ Jangan commit file berikut:
 ```text
 notification_api/.env
 notification_api/service-account.json
-Auto-Setup.ps1
-Auto-Setup.txt
 ```
 
 File-file tersebut sudah dimasukkan ke `.gitignore`. Kunci API Firebase pada
